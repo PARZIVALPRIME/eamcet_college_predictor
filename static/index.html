@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAMCET College Predictor</title>
+    <style>
+       body {
+    background-color: #e0f7fa; /* Light blue background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+}
+
+h1 {
+    color: #00796b; /* Dark teal color */
+    margin-bottom: 20px;
+}
+
+.predictor-form {
+    margin-bottom: 20px;
+}
+
+.predictor-form input[type="number"],
+.predictor-form select {
+    padding: 10px;
+    margin: 10px;
+    width: calc(50% - 22px);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.predictor-form input[type="submit"] {
+    padding: 10px 20px;
+    background-color: #00796b; /* Dark teal color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.predictor-form input[type="submit"]:hover {
+    background-color: #004d40; /* Even darker teal on hover */
+}
+
+.results-container {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background-color: #00796b; /* Dark teal color */
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    white-space: nowrap;
+}
+
+a {
+    color: #00796b; /* Dark teal color */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>EAMCET COLLEGE PREDICTER</h1>
+        <form method="post">
+            <input type="number" name="rank" placeholder="Enter your rank" required>
+            <select name="caste" required>
+                <option value="oc">OC</option>
+                <option value="bc_a">BC-A</option>
+                <option value="bc_b">BC-B</option>
+                <option value="bc_c">BC-C</option>
+                <option value="bc_d">BC-D</option>
+                <option value="bc_e">BC-E</option>
+                <option value="sc">SC</option>
+                <option value="st">ST</option>
+                <option value="ews_gen_ou">EWS-General</option>
+                <option value="ews_girls_ou">EWS-Girls</option>
+            </select>
+            <input type="submit" value="Predict Colleges">
+        </form>
+        {% if results %}
+        <div class="results-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Institute Name</th>
+                        <th>Branch Name</th>
+                        <th>Tuition Fee</th>
+                        <th>Rank</th>
+                        <th>Website</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                        <tr>
+                            <td>{{ result[0] }}</td>
+                            <td>{{ result[1] }}</td>
+                            <td>{{ result[2] }}</td>
+                            <td>{% if result[3] != 0 %}{{ result[3] }}{% endif %}</td>
+                            <td><a href="{{ result[4] }}" target="_blank">{{ result[4] }}</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

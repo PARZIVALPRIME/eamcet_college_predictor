@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAMCET College Predictor</title>
+    <style>
+        /* Reset default margin and padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2; /* Light grey background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20230410/pngtree-abstract-gradient-purple-blue-liquid-wave-background-vector-image_2371093.jpg");
+            background-size: cover; /* Cover the entire viewport */
+            background-position: center; /* Center the background image */
+            background-attachment: fixed;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            padding: 20px;
+            background-color: #f9f9f9; /* Light grey background */
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-out; /* Fade-in animation */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .results-container {
+            padding: 20px;
+            background-color: #ffffff; /* White background */
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .results-container table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* Ensures columns have fixed widths */
+        }
+
+        .results-container th,
+        .results-container td {
+            padding: 15px; /* Increased padding for more space */
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            word-wrap: break-word; /* Allows text to wrap within cells */
+            position: relative;
+            overflow: hidden;
+            animation: fadeInLetter 0.5s forwards; /* Letter-by-letter fade-in animation */
+        }
+
+        @keyframes fadeInLetter {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-container th {
+            background-color: #3498db; /* Blue background */
+            color: #ffffff; /* White text */
+        }
+
+        .results-container tbody tr:nth-child(even) {
+            background-color: #f2f2f2; /* Light grey background for even rows */
+        }
+
+        .results-container p {
+            font-style: italic;
+            color: #777;
+        }
+
+        .no-results {
+            text-align: center;
+            font-style: italic;
+            color: #777;
+            font-size: 18px; /* Increased font size */
+        }
+
+        h1 {
+            color: #5F9EA0; /* Dark grey for headings */
+            margin-top: 50px; /* Adjust margin to position h1 */
+        }
+
+        .form-container h2 {
+            font-size: 24px; /* Increased font size for the heading */
+        }
+
+        .form-container input[type="number"],
+        .form-container select {
+            font-size: 18px; /* Increased font size for inputs and select */
+            padding: 10px; /* Increased padding for inputs and select */
+            margin: 10px 0; /* Margin to create space between elements */
+        }
+
+        .form-container input[type="submit"] {
+            font-size: 18px; /* Increased font size for submit button */
+            padding: 10px 20px; /* Increased padding for submit button */
+            margin-top: 10px; /* Margin to create space between elements */
+        }
+
+        /* Adjusted column widths */
+        .results-container th:nth-child(1),
+        .results-container td:nth-child(1) {
+            width: 10%; /* Rank */
+        }
+
+        .results-container th:nth-child(2),
+        .results-container td:nth-child(2) {
+            width: 30%; /* Institute Name */
+        }
+
+        .results-container th:nth-child(3),
+        .results-container td:nth-child(3) {
+            width: 25%; /* Branch Name */
+        }
+
+        .results-container th:nth-child(4),
+        .results-container td:nth-child(4) {
+            width: 15%; /* Tuition Fee */
+        }
+
+        .results-container th:nth-child(5),
+        .results-container td:nth-child(5) {
+            width: 20%; /* Website */
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>EAMCET PRE-COUNSELING ADVISOR</h1>
+    </div>
+    <div class="container">
+        <div class="form-container">
+            <h2>Enter your rank and caste</h2>
+            <form method="post">
+                <input type="number" name="rank" placeholder="Enter your rank" required>
+                <select name="caste" required>
+                    <option value="oc">OC</option>
+                    <option value="bc_a">BC-A</option>
+                    <option value="bc_b">BC-B</option>
+                    <option value="bc_c">BC-C</option>
+                    <option value="bc_d">BC-D</option>
+                    <option value="bc_e">BC-E</option>
+                    <option value="sc">SC</option>
+                    <option value="st">ST</option>
+                    <option value="ews_gen_ou">EWS-General</option>
+                    <option value="ews_girls_ou">EWS-Girls</option>
+                </select>
+                <input type="submit" value="Predict Colleges">
+            </form>
+            {% if not results %}
+                <p class="no-results">No results found</p>
+            {% endif %}
+        </div>
+
+        {% if results %}
+            <div class="results-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Institute Name</th>
+                            <th>Branch Name</th>
+                            <th>Tuition Fee</th>
+                            <th>Website</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                            <tr>
+                                <td>{{ result[3] }}</td>
+                                <td>{{ result[0] }}</td>
+                                <td>{{ result[1] }}</td>
+                                <td>{{ result[2] }}</td>
+                                <td><a href="{{ result[4] }}" target="_blank">{{ result[4] }}</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // JavaScript to trigger letter-by-letter animation
+        document.addEventListener('DOMContentLoaded', function () {
+            const tableCells = document.querySelectorAll('.results-container td');
+            tableCells.forEach(cell => {
+                const text = cell.textContent;
+                cell.innerHTML = ''; // Clear existing text
+                // Split text into letters and wrap each in a span with animation
+                text.split('').forEach((letter, index) => {
+                    const span = document.createElement('span');
+                    span.textContent = letter;
+                    span.style.animation = `fadeInLetter 0.5s ease forwards ${index * 0.1}s`; // Delay each letter
+                    cell.appendChild(span);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
